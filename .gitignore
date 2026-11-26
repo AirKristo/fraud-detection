@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and OS
+.idea/
+.DS_Store
+
+# Data: licensed CC BY-NC-SA 4.0, never committed.
+# scripts/download_data.py fetches it instead.
+data/*
+!data/.gitkeep
+
+# Experiment tracking and model artifacts (Week 2+)
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+
+# Prediction logs written by the API (Week 3+)
+logs/
+
+# Secrets
+.env
+kaggle.json
+
+# Personal notes that never go into the public repo
+private/

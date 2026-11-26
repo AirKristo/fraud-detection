@@ -1,0 +1,23 @@
+# Tool configuration only. Dependencies live in requirements.txt / requirements-dev.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: import sorting, B: bugbear (likely bugs),
+# UP: modern syntax, N: naming, D: docstrings (the brief requires them everywhere)
+select = ["E", "W", "F", "I", "B", "UP", "N", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Test names describe the behavior under test, so docstrings there are optional.
+"tests/**" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import `src.data.load` without installing the project as a package.
+pythonpath = ["."]
+addopts = "-ra"
