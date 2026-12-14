@@ -15,7 +15,15 @@ applications generated from a real bank's data, roughly 1% fraud, eight months
 of history.
 
 The dataset is licensed CC BY-NC-SA 4.0 and is **not** included in this repo.
-A download script fetches it from Kaggle.
+
+Download it with:
+
+```bash
+python scripts/download_data.py
+```
+
+This saves `Base.csv` to `data/raw/`. If kagglehub asks you to log in, run
+`python -c "import kagglehub; kagglehub.login()"` and paste a Kaggle API token.
 
 ## Setup
 
