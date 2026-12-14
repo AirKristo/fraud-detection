@@ -1,0 +1,39 @@
+# Local checks that run automatically: on `git commit` (formatting and lint) and on
+# `git push` (tests). Set up once per clone with: pre-commit install
+# CI still runs the same checks, so these are an early warning, not the gate.
+
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer # adds the final newline ruff kept flagging (W292)
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files # extra guard against committing the dataset
+
+  # Ruff and pytest run from the project's venv, so the hooks use exactly the versions
+  # pinned in requirements-dev.txt, the same ones CI installs. "unsupported" means
+  # pre-commit doesn't build an environment for these hooks; it uses what's installed.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --fix
+        language: unsupported
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: unsupported
+        types: [python]
+      - id: pytest
+        name: pytest
+        entry: pytest
+        language: unsupported
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
