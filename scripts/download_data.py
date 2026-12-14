@@ -1,4 +1,10 @@
 """Download the BAF Base dataset from Kaggle into data/raw/.
+
+The dataset is licensed CC BY-NC-SA 4.0, so it is never committed to this repo.
+Run this once after cloning:
+
+    python scripts/download_data.py
+
 If the file is already there, the download is skipped (pass --force to re-download).
 Either way, the script prints a short summary so you can sanity-check the data.
 """
@@ -24,6 +30,17 @@ BYTES_PER_MB = 1_000_000
 
 
 def download_base_file(force: bool = False) -> Path:
+    """Download Base.csv into data/raw/ unless it is already there.
+
+    kagglehub downloads into its own cache (~/.cache/kagglehub/), then we copy the
+    file into data/raw/ so every other script reads from one predictable place.
+
+    Args:
+        force: Re-download even if data/raw/Base.csv already exists.
+
+    Returns:
+        Path to data/raw/Base.csv.
+    """
     if BASE_FILE_PATH.exists() and not force:
         print(f"Already downloaded: {BASE_FILE_PATH} (pass --force to re-download)")
         return BASE_FILE_PATH
@@ -42,6 +59,11 @@ def download_base_file(force: bool = False) -> Path:
 
 
 def print_summary(csv_path: Path) -> None:
+    """Print size, shape, fraud rate, and month range as a quick sanity check.
+
+    Args:
+        csv_path: Path to the downloaded CSV.
+    """
     df = pd.read_csv(csv_path)
     size_mb = csv_path.stat().st_size / BYTES_PER_MB
 
