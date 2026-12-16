@@ -25,6 +25,12 @@ python scripts/download_data.py
 This saves `Base.csv` to `data/raw/`. If kagglehub asks you to log in, run
 `python -c "import kagglehub; kagglehub.login()"` and paste a Kaggle API token.
 
+Validate the file and print split sizes and missing-value rates:
+
+```bash
+python -m src.data.load
+```
+
 ## Setup
 
 Requires Python 3.13.
