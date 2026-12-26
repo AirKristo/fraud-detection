@@ -31,6 +31,9 @@ Validate the file and print split sizes and missing-value rates:
 python -m src.data.load
 ```
 
+What the data looks like, with figures: [exploratory analysis](docs/eda.md).
+Design decisions are recorded in [docs/decisions/](docs/decisions/).
+
 ## Setup
 
 Requires Python 3.13.
@@ -43,7 +46,7 @@ pip install -r requirements-dev.txt
 
 ## Roadmap
 
-- [ ] Data pipeline: schema validation, missing-value handling, month-based split, EDA
+- [x] Data pipeline: schema validation, missing-value handling, month-based split, EDA
 - [ ] Models: logistic regression baseline, XGBoost, imbalance comparison, calibration
 - [ ] Threshold selection from a review budget, with bootstrap confidence intervals
 - [ ] FastAPI scoring service with prediction logging, in Docker

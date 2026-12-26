@@ -50,3 +50,14 @@ left to each model's pipeline, fit on training months only.
 **What would change my mind:** EDA showing the negative velocity_6h values cluster in
 fraud cases (then they are an artifact the model could exploit), or documentation
 showing credit_risk_score uses −1 as a code.
+
+
+**Update after EDA:**
+- Missingness predicts fraud in four of the six columns (fraud rate if missing vs
+  present): prev_address_months_count 1.42% vs 0.31%, intended_balcon_amount 1.31% vs
+  0.50%, bank_months_count 1.63% vs 0.92%, current_address_months_count 0.33% vs
+  1.11%. The logistic regression baseline gets missing-indicator columns for these
+  four. session_length_in_minutes and device_distinct_emails_8w show no clear
+  difference and get imputation only.
+- The 44 negative velocity_6h values include no fraud cases (about 0.5 would be
+  expected at the overall rate), so they don't cluster in fraud and stay as they are.
